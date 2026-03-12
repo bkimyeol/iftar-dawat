@@ -1,0 +1,377 @@
+<html>
+<head>
+<title>Iftar Dawat 🌙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background: radial-gradient(circle at center,#020111,#000814,#000000);
+color:white;
+font-family:'Poppins',sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+position:relative;
+}
+
+/* Stars */
+
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background-image:
+radial-gradient(white 1.5px, transparent 1.5px),
+radial-gradient(white 1.5px, transparent 1.5px),
+radial-gradient(white 1.5px, transparent 1.5px);
+background-size:180px 180px,260px 260px,320px 320px;
+background-position:0 0,80px 120px,40px 200px;
+opacity:0.8;
+animation:twinkle 4s infinite alternate;
+z-index:1;
+pointer-events:none;
+}
+
+@keyframes twinkle{
+from{opacity:0.5;}
+to{opacity:1;}
+}
+
+/* Lanterns */
+
+.lantern{
+position:absolute;
+width:20px;
+height:40px;
+background:linear-gradient(to bottom,#ffd700,#ffa500);
+border:2px solid #ffd700;
+border-radius:3px;
+box-shadow:0 0 15px #ffd700;
+opacity:0.8;
+z-index:2;
+}
+
+/* Container center */
+
+.container{
+position:relative;
+z-index:10;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+/* Inputs */
+
+input,select,button{
+padding:12px;
+margin:10px;
+border-radius:10px;
+border:none;
+font-size:14px;
+}
+
+button{
+background:gold;
+color:black;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* Card wrapper (for 3D animation) */
+
+.card-wrapper{
+display:none;
+perspective:1000px;
+}
+
+/* Card */
+
+#card{
+
+padding:40px;
+border-radius:20px;
+background:linear-gradient(145deg,#0b132b,#1c2541);
+border:3px solid gold;
+width:420px;
+
+box-shadow:
+0 0 25px gold,
+0 0 60px rgba(255,215,0,0.4);
+
+position:relative;
+
+/* Start closed */
+transform:rotateY(90deg);
+opacity:0;
+
+transition:
+transform 1.2s ease,
+opacity 1.2s ease;
+
+}
+
+/* When open */
+
+.card-wrapper.open #card{
+transform:rotateY(0deg);
+opacity:1;
+}
+
+/* Decorative corners */
+
+.corner{
+position:absolute;
+width:40px;
+height:40px;
+border:3px solid gold;
+}
+
+.top-left{
+top:10px;
+left:10px;
+border-right:none;
+border-bottom:none;
+}
+
+.top-right{
+top:10px;
+right:10px;
+border-left:none;
+border-bottom:none;
+}
+
+.bottom-left{
+bottom:10px;
+left:10px;
+border-right:none;
+border-top:none;
+}
+
+.bottom-right{
+bottom:10px;
+right:10px;
+border-left:none;
+border-top:none;
+}
+
+/* Title */
+
+h2{
+font-family:'Cinzel',serif;
+letter-spacing:2px;
+color:gold;
+font-size:28px;
+}
+
+/* Divider */
+
+.divider{
+width:120px;
+border:1px solid gold;
+margin:15px auto;
+}
+
+h3{
+margin-top:30px;
+}
+
+#noBtn{
+position:relative;
+}
+
+/* Confetti */
+
+.confetti{
+position:fixed;
+width:8px;
+height:8px;
+top:0;
+z-index:9999;
+pointer-events:none;
+border-radius:50%;
+opacity:0.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<!-- INTRO -->
+
+<div id="intro">
+
+<h2>Before you proceed...</h2>
+
+<input type="text" id="name" placeholder="Enter your name"><br>
+
+<select id="relation">
+<option>Friend</option>
+<option>VIP Guest</option>
+<option>Favorite Person 😌</option>
+</select><br>
+
+<button onclick="reveal()">Reveal My Destiny</button>
+
+</div>
+
+
+<!-- CARD -->
+
+<div class="card-wrapper" id="wrapper">
+
+<div id="card">
+
+<div class="corner top-left"></div>
+<div class="corner top-right"></div>
+<div class="corner bottom-left"></div>
+<div class="corner bottom-right"></div>
+
+<h2>🌙 IFTAR DAWAT 🌙</h2>
+
+<hr class="divider">
+
+<p id="message"></p>
+
+<p>Date: Saturday, 14th March</p>
+<p>Time: Maghrib</p>
+<p>Location: My house</p>
+
+<h3>Will you honour this sacred gathering?</h3>
+
+<button onclick="yes()">Yes, I'll be there 🌙</button>
+<button id="noBtn" onmouseover="moveNo()">No 😐</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function reveal(){
+
+let name=document.getElementById("name").value;
+let relation=document.getElementById("relation").value;
+
+if(name==""){
+alert("Identity required.");
+return;
+}
+
+document.getElementById("message").innerHTML=
+name+", my beloved "+relation+
+", by the light of the crescent, you are invited to break your fast with me.";
+
+document.getElementById("intro").style.display="none";
+
+let wrapper=document.getElementById("wrapper");
+
+wrapper.style.display="block";
+
+setTimeout(()=>{
+wrapper.classList.add("open");
+},100);
+
+}
+
+/* Move NO button */
+
+function moveNo(){
+
+let btn=document.getElementById("noBtn");
+
+btn.style.left=Math.random()*200-100+"px";
+btn.style.top=Math.random()*200-100+"px";
+
+}
+
+/* YES */
+
+function yes(){
+
+document.body.innerHTML=
+"<h1 style='color:gold;text-align:center;'>✨ Your presence has been registered ✨<br>See you at Maghrib 🌙</h1>";
+
+let confettiInterval=setInterval(()=>{
+
+let conf=document.createElement('div');
+
+conf.className='confetti';
+
+conf.style.background=['#FFD700','#FF4500','#32CD32','#1E90FF','#FF69B4'][Math.floor(Math.random()*5)];
+
+conf.style.left=Math.random()*100+'vw';
+
+conf.style.width=6+Math.random()*6+'px';
+conf.style.height=6+Math.random()*6+'px';
+
+document.body.appendChild(conf);
+
+let duration=3000+Math.random()*1000;
+
+conf.animate(
+[{transform:'translateY(0px) rotate(0deg)'},
+{transform:'translateY('+window.innerHeight+'px) rotate('+Math.random()*360+'deg)'}],
+{duration:duration,easing:'linear'}
+);
+
+setTimeout(()=>{conf.remove();},duration);
+
+},50);
+
+}
+
+/* Lanterns */
+
+function spawnLantern(){
+
+let lantern=document.createElement('div');
+
+lantern.className='lantern';
+
+lantern.style.left=Math.random()*100+'vw';
+
+lantern.style.width=(15+Math.random()*10)+'px';
+lantern.style.height=(35+Math.random()*15)+'px';
+
+document.body.appendChild(lantern);
+
+let duration=6000+Math.random()*4000;
+
+lantern.animate(
+[{transform:'translateY(100vh)'},
+{transform:'translateY(-120vh)'}],
+{duration:duration,easing:'linear'}
+);
+
+setTimeout(()=>{lantern.remove();},duration);
+
+}
+
+setInterval(spawnLantern,400);
+
+</script>
+
+</body>
+</html>
